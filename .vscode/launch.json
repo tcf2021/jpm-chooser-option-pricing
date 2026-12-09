@@ -1,0 +1,12 @@
+{
+  "version":"0.2.0",
+  "configurations":[{
+    "name":"Week 1 · 采集历史数据",
+    "type":"debugpy",
+    "request":"launch",
+    "program":"${workspaceFolder}/scripts/collect_data.py",
+    "cwd":"${workspaceFolder}",
+    "args":["--start","2018-01-01","--end","2024-12-31"],
+    "console":"integratedTerminal"
+  }]
+}
