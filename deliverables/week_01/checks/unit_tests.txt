@@ -1,0 +1,8 @@
+test_alpha_compares_matching_dates_and_plain_close (test_collect.CollectorTests.test_alpha_compares_matching_dates_and_plain_close) ... ok
+test_manifest_survives_failed_refresh (test_collect.CollectorTests.test_manifest_survives_failed_refresh) ... ok
+test_yahoo_inclusive_end_and_unadjusted_prices (test_collect.CollectorTests.test_yahoo_inclusive_end_and_unadjusted_prices) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.021s
+
+OK

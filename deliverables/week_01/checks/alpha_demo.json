@@ -1,0 +1,45 @@
+[
+  {
+    "checked_local_date": "2026-12-09",
+    "key_type": "public demo",
+    "function": "TIME_SERIES_DAILY",
+    "symbol": "IBM",
+    "http_status": 200,
+    "rows": 100,
+    "note": "First live probe; only HTTP status and row count recorded."
+  },
+  {
+    "checked_local_date": "2026-12-09",
+    "key_type": "public demo",
+    "function": "TIME_SERIES_DAILY",
+    "symbol": "JPM",
+    "http_status": 200,
+    "rows": 0,
+    "message": "The demo API key is for demo purposes only. Please claim your free API key."
+  },
+  {
+    "symbol": "IBM",
+    "error": "ReadTimeout"
+  },
+  {
+    "checked_utc": "2026-12-09T15:53:43.684051+00:00",
+    "endpoint": "TIME_SERIES_DAILY",
+    "key_type": "public demo",
+    "symbol": "JPM",
+    "http_status": 200,
+    "rows": 0,
+    "first": null,
+    "last": null,
+    "message": "The **demo** API key is for demo purposes only. Please claim your free API key at (https://www.alphavantage.co/support/#api-key) to explore our full API offerings. It takes fewer than 20 seconds."
+  },
+  {
+    "checked_utc": "2026-12-09T15:54:54.236513+00:00",
+    "function": "TIME_SERIES_DAILY",
+    "key_type": "public demo",
+    "symbol": "IBM",
+    "http_status": 200,
+    "rows": 100,
+    "first": "2026-07-20",
+    "last": "2026-12-08"
+  }
+]
