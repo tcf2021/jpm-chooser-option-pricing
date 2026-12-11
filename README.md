@@ -2,20 +2,6 @@
 
 WSL2 + Python 3.11。第一周先采集和核对市场输入，再进行特征工程与定价模型复现。代码仓库设为私有，本地保存密钥、虚拟环境和日常下载的行情。第一周交付快照在私有仓库内单独归档。
 
-## 第一周交付
-
-[第一周交付目录与核对命令](deliverables/week_01/README.md) · [第一周周报](reports/week_01.md) · [数据清单](deliverables/week_01/data/manifest.csv) · [质量核查脚本](scripts/audit_week1.py)
-
-## 在 WSL 中开发
-
-首次安装可使用开发包里的 Windows 启动器。项目默认在 `~/projects/jpm-chooser-option-pricing`。若已有本仓库的克隆，在 WSL 中进入项目根目录后运行：
-
-```bash
-bash scripts/setup_wsl.sh
-code .
-```
-
-Windows 上需安装 VS Code（安装时加入 PATH）及 Microsoft WSL 扩展。首次在远程窗口安装推荐的 Python 扩展。左下角应显示 WSL 发行版，Python 解释器应为项目的 `.venv/bin/python`。若工作区曾选过其他解释器，可用 **Python: Select Interpreter** 重新选择。按 F5 可启动第一周的历史数据采集。
 
 ## 验证和取数
 
