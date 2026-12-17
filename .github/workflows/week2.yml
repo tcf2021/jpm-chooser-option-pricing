@@ -1,0 +1,31 @@
+name: Week 2 JPM features
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 2 * * 2-6'
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Verify source data
+        working-directory: deliverables/week_01
+        run: sha256sum -c checks/SHA256SUMS
+      - run: python -m unittest discover -s tests -v
+      - run: python scripts/prepare_week2.py
+      - run: python scripts/check_week2.py --features data/week_02/features.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jpm-features-${{ github.run_id }}
+          path: data/week_02/
+          if-no-files-found: error
