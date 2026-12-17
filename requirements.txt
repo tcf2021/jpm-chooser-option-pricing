@@ -1,5 +1,7 @@
 beautifulsoup4==4.15.0
-    # via yfinance
+    # via
+    #   -r requirements.in
+    #   yfinance
 certifi==2026.11.20
     # via
     #   curl-cffi
@@ -13,9 +15,12 @@ curl-cffi==0.17.0
 idna==3.21
     # via requests
 lxml==6.2.1
-    # via yfinance
+    # via
+    #   -r requirements.in
+    #   yfinance
 numpy==2.4.6
     # via
+    #   -r requirements.in
     #   pandas
     #   yfinance
 pandas==2.3.3

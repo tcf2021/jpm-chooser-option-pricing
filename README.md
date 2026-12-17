@@ -1,6 +1,6 @@
 # JPM 选择权期权定价研究
 
-WSL2 + Python 3.11。第一周先采集和核对市场输入，再进行特征工程与定价模型复现。代码仓库设为私有，本地保存密钥、虚拟环境和日常下载的行情。第一周交付快照在私有仓库内单独归档。
+WSL2 + Python 3.11。第一周先采集和核对市场输入，再进行特征工程与定价模型复现。本地保存密钥、虚拟环境和日常下载的行情。第一周交付快照归档在仓库的 `deliverables/week_01/`。
 
 
 ## 验证和取数
@@ -22,3 +22,18 @@ python scripts/collect_data.py --start 2018-01-01 --end 2024-12-31
 - `docs/data_spec.md`：字段、单位与文件用途。
 - `reports/week_01.md`：第一周正式周报。
 - `requirements.txt`：锁定的依赖版本；`requirements.in` 为直接依赖。
+
+## 第二周 · 历史特征与复核
+
+[周报](reports/week_02.md) · [19 个特征的定义、来源和复跑步骤](docs/features_week2.md) · [交付数据](deliverables/week_02/features.csv)
+
+在仓库根目录激活 Python 3.11 环境后运行。脚本直接读取第一周归档和第二周的两份补充输入。
+
+```bash
+python scripts/prepare_week2.py
+python scripts/check_week2.py
+python -m unittest discover -s tests -v
+python scripts/benchmark_week2.py
+```
+
+本地输出在 `data/week_02/`。[定时工作流](.github/workflows/week2.yml) 使用相同的历史输入。新闻情绪取自 JPM 投资者关系公告，未匹配到公告的日子保留空值。
