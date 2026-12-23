@@ -1,0 +1,35 @@
+{
+  "source": "Huang, Wang & Wan (2021), Exploration of JPMorgan Chooser Option Pricing, p. 96, Tables 2 and 3, https://doi.org/10.54691/bcpbm.v15i.224 (CC BY 4.0). Inputs transcribed and relabeled.",
+  "valuation_date": "2021-08-23",
+  "contract": {
+    "spot": 156.70, "strike": 150.00, "rate": 0.0015, "dividend": 0.0233,
+    "sigma": 0.282, "choice": 0.5, "maturity": 1.0
+  },
+  "table3_columns": ["choice_spot", "terminal_spot", "reported_side", "reported_payoff"],
+  "table3": [
+    [118.33, 116.77, "PUT", 33.23],
+    [222.63, 192.89, "CALL", 42.89],
+    [186.53, 192.94, "CALL", 42.94],
+    [164.08, 148.77, "CALL", 0.00],
+    [159.09, 116.78, "CALL", 0.00],
+    [186.73, 128.12, "CALL", 0.00],
+    [106.61, 90.52, "PUT", 59.48],
+    [163.06, 179.61, "CALL", 29.61],
+    [129.26, 144.82, "PUT", 5.18],
+    [115.41, 136.50, "PUT", 13.50]
+  ],
+  "choice_spots": [140.0, 150.0, 151.0, 152.0, 160.0],
+  "sensitivity": {
+    "sigma": [0.10, 0.282, 0.50],
+    "strike": [125.0, 150.0, 175.0],
+    "rate": [0.0015, 0.03, 0.06],
+    "dividend": [0.0, 0.0233, 0.05]
+  },
+  "simulation": {"seed": 20261222, "pair_counts": [5000, 50000, 500000]},
+  "history": {
+    "dates": ["2020-04-02", "2021-08-23", "2024-12-31"],
+    "windows": [5, 20, 60],
+    "rate": "2*log1p(lagged_DGS1_decimal/2)",
+    "dividend": "last_four_cash_dividends_on_or_before_date/close"
+  }
+}
