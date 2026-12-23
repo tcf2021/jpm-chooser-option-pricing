@@ -1,0 +1,11 @@
+row,choice_spot,terminal_spot,reported_side,paper_side,optimal_side,reported_payoff,calculated_payoff,error_cents,side_match
+1,118.33,116.77,PUT,PUT,PUT,33.23,33.23,0,True
+2,222.63,192.89,CALL,CALL,CALL,42.89,42.89,0,True
+3,186.53,192.94,CALL,CALL,CALL,42.94,42.94,0,True
+4,164.08,148.77,CALL,CALL,CALL,0,0,0,True
+5,159.09,116.78,CALL,CALL,CALL,0,0,0,True
+6,186.73,128.12,CALL,CALL,CALL,0,0,0,True
+7,106.61,90.52,PUT,PUT,PUT,59.48,59.48,0,True
+8,163.06,179.61,CALL,CALL,CALL,29.61,29.61,0,True
+9,129.26,144.82,PUT,PUT,PUT,5.18,5.18,0,True
+10,115.41,136.5,PUT,PUT,PUT,13.5,13.5,0,True
