@@ -1,0 +1,42 @@
+name: Week 3 chooser replication
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/week3.yml"
+      - "config/week_03.json"
+      - "notebooks/03_*.ipynb"
+      - "scripts/chooser.py"
+      - "scripts/*week3*.py"
+      - "tests/test_week3.py"
+      - "requirements-week3.txt"
+      - "deliverables/week_03/**"
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-week3.txt
+      - run: python -m pip install -r requirements-week3.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python -m scripts.run_week3
+      - name: Run pricing and validation in fresh kernels
+        run: jupyter execute notebooks/03_pricing.ipynb notebooks/03_validation.ipynb --inplace --timeout=120
+      - uses: actions/upload-artifact@v4
+        with:
+          name: week3-reproduction
+          path: |
+            notebooks/03_*.ipynb
+            data/week_03/
+          if-no-files-found: error
