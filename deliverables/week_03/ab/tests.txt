@@ -1,0 +1,36 @@
+test_alpha_compares_matching_dates_and_plain_close (test_collect.CollectorTests.test_alpha_compares_matching_dates_and_plain_close) ... ok
+test_manifest_survives_failed_refresh (test_collect.CollectorTests.test_manifest_survives_failed_refresh) ... ok
+test_yahoo_inclusive_end_and_unadjusted_prices (test_collect.CollectorTests.test_yahoo_inclusive_end_and_unadjusted_prices) ... ok
+test_dividends_take_effect_on_ex_date (test_week2.WeekTwoTests.test_dividends_take_effect_on_ex_date) ... ok
+test_expected_features_and_calendar (test_week2.WeekTwoTests.test_expected_features_and_calendar) ... ok
+test_iqr_uses_prior_returns_and_retains_large_moves (test_week2.WeekTwoTests.test_iqr_uses_prior_returns_and_retains_large_moves) ... ok
+test_log_volatility_has_full_window (test_week2.WeekTwoTests.test_log_volatility_has_full_window) ... ok
+test_news_after_weekend_and_duplicate_rejection (test_week2.WeekTwoTests.test_news_after_weekend_and_duplicate_rejection) ... ok
+test_prefix_does_not_use_future_rows (test_week2.WeekTwoTests.test_prefix_does_not_use_future_rows) ... ok
+test_rates_look_back_only_and_stop_after_three_gaps (test_week2.WeekTwoTests.test_rates_look_back_only_and_stop_after_three_gaps) ... ok
+test_repeated_writes_are_identical (test_week2.WeekTwoTests.test_repeated_writes_are_identical) ... ok
+test_bounds_and_replication_for_every_quote (test_week3.HistoryTests.test_bounds_and_replication_for_every_quote) ... ok
+test_historical_inputs (test_week3.HistoryTests.test_historical_inputs) ... ok
+test_same_day_annual_volatility (test_week3.HistoryTests.test_same_day_annual_volatility) ... ok
+test_choice_and_tie (test_week3.PricingTests.test_choice_and_tie) ... ok
+test_deterministic_case (test_week3.PricingTests.test_deterministic_case) ... ok
+test_independent_integration (test_week3.PricingTests.test_independent_integration) ... ok
+test_instant_choice_and_expiry (test_week3.PricingTests.test_instant_choice_and_expiry) ... ok
+test_invalid_parameters (test_week3.PricingTests.test_invalid_parameters) ... ok
+test_no_reselection_at_maturity (test_week3.PricingTests.test_no_reselection_at_maturity) ... ok
+test_paper_reference_parameters_and_replay (test_week3.PricingTests.test_paper_reference_parameters_and_replay) ... ok
+test_seed_and_paired_statistics (test_week3.PricingTests.test_seed_and_paired_statistics) ... ok
+test_sensitivity_directions (test_week3.PricingTests.test_sensitivity_directions) ... ok
+test_vanilla_known_price_and_parity (test_week3.PricingTests.test_vanilla_known_price_and_parity) ... ok
+test_common_path_differences_and_replicates (test_week3_ab.ComparisonTests.test_common_path_differences_and_replicates) ... ok
+test_decision_rule_switch_and_gain (test_week3_ab.ComparisonTests.test_decision_rule_switch_and_gain) ... ok
+test_endpoints_and_six_month_price (test_week3_ab.ComparisonTests.test_endpoints_and_six_month_price) ... ok
+test_figure_range_and_anchor_conversion (test_week3_ab.ComparisonTests.test_figure_range_and_anchor_conversion) ... ok
+test_financials_and_pre_provision_identity (test_week3_ab.ComparisonTests.test_financials_and_pre_provision_identity) ... ok
+test_history_and_both_payoff_legs (test_week3_ab.ComparisonTests.test_history_and_both_payoff_legs) ... ok
+test_numerical_check_at_all_interior_dates (test_week3_ab.ComparisonTests.test_numerical_check_at_all_interior_dates) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 0.822s
+
+OK
