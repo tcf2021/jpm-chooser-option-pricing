@@ -5,6 +5,12 @@ from math import erfc, exp, isfinite, log, sqrt
 
 @dataclass(frozen=True)
 class Contract:
+    """All inputs refer to one valuation instant.
+
+    spot and strike are USD/share. rate and dividend are annual continuous
+    decimals, sigma is annual volatility. choice and maturity are time from
+    valuation, not calendar years or time remaining after the decision.
+    """
     spot: float
     strike: float
     rate: float
@@ -46,6 +52,7 @@ def european(spot, strike, years, rate, dividend, sigma):
     width = sigma * sqrt(years)
     if not width:
         return max(asset - cash, 0.0), max(cash - asset, 0.0)
+    # d1 and d2 use the forward price via the carry (rate - dividend).
     d1 = (log(spot / strike) + (rate - dividend) * years) / width + width / 2
     d2 = d1 - width
     call = asset * normal_cdf(d1) - cash * normal_cdf(d2)
@@ -56,6 +63,7 @@ def european(spot, strike, years, rate, dividend, sigma):
 def quote(c):
     """Replicate max(C_t,P_t) with a long call and a scaled short-dated put."""
     call, put = european(c.spot, c.strike, c.maturity, c.rate, c.dividend, c.sigma)
+    # A parity switch is priced as a vanilla at the decision time, strike B.
     early_call, early_put = european(c.spot, c.boundary, c.choice, c.rate, c.dividend, c.sigma)
     scale = exp(-c.dividend * c.remaining)
     # By parity the equivalent put + scaled call representation avoids subtracting
