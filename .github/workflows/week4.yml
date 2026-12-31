@@ -1,0 +1,45 @@
+name: Week 4 JPM validation
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/week4.yml"
+      - "scripts/*week4.py"
+      - "scripts/chooser.py"
+      - "tests/test_week4.py"
+      - "deliverables/week_04/**"
+      - "notebooks/04_validation.ipynb"
+      - "config/week_04.json"
+      - "requirements-week4.txt"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-week3.txt
+            requirements-week4.txt
+      - run: python -m pip install -r requirements-week4.txt
+      - run: python -m unittest discover -s tests -v
+      - name: Rebuild metrics from date and maturity groups
+        run: python -m scripts.check_week4 --folder deliverables/week_04
+      - name: Reprice and simulate with frozen parameters in a clean kernel
+        run: jupyter execute notebooks/04_validation.ipynb --inplace --timeout=180
+      - uses: actions/upload-artifact@v4
+        with:
+          name: week4-public-validation
+          path: |
+            notebooks/04_validation.ipynb
+            data/week_04/*.csv
+            data/week_04/*.png
+          if-no-files-found: error
