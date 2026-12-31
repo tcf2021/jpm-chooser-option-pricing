@@ -1,0 +1,71 @@
+{
+  "asof": "2026-12-09",
+  "snapshot": "JPM_yahoo_snapshot_20261209T160929312896Z.csv",
+  "snapshot_sha256": "e997980a9eb4731c4edf397bd987fdae19a95e84dd0e202c81471d517cb75e57",
+  "spot": 313.77,
+  "rate_date": "2026-12-08",
+  "dgs1": 0.0471,
+  "quarter": 1.65,
+  "dividend_dates": [
+    "2027-01-06",
+    "2027-04-06",
+    "2027-07-06",
+    "2027-10-06",
+    "2028-01-06"
+  ],
+  "holdout": [
+    "2027-06-17",
+    "2027-12-17"
+  ],
+  "chain": {
+    "dte": [
+      60,
+      420
+    ],
+    "relative_spread": 0.25,
+    "strike_spot": [
+      0.8,
+      1.2
+    ],
+    "min_volume": 1,
+    "min_oi": 10
+  },
+  "history": {
+    "dte": [
+      14,
+      60
+    ],
+    "relative_spread": 0.25,
+    "strike_spot": [
+      0.9,
+      1.1
+    ],
+    "vix_cutoff": 30,
+    "jump_cutoff": 0.1
+  },
+  "chooser": {
+    "strikes": [
+      150,
+      280,
+      310,
+      320,
+      350
+    ],
+    "fractions": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1
+    ],
+    "maturity": 1,
+    "main_strike": 310,
+    "paths": 120000,
+    "seed": 20261231,
+    "steps": [
+      12,
+      48,
+      192
+    ]
+  }
+}
