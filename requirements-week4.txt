@@ -1,0 +1,3 @@
+-r requirements-week3.txt
+scipy==1.16.3
+QuantLib==1.44.1

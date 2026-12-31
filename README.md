@@ -62,3 +62,36 @@ jupyter execute notebooks/03_pricing.ipynb notebooks/03_validation.ipynb --timeo
 - `scripts/week3_validation.py` 通过独立两层正态积分和固定种子的对偶路径检查价格。按表 2 输入，标准选择权价值约 29.129924。按论文直接与 150 比较的规则另算得约 29.112208。两者均为模型估值。论文只给出示例支付，项目未取得相同合约的实际成交价。
 - `scripts/benchmark_week3.py` 比较内存中 5,103 份合约的批量定价，汇总、每轮、逐批数据分别在 `benchmark.csv`、`rounds.csv`、`timings.csv`。时间随硬件和负载变化。
 - 原始参数和样例转录自 Huang、Wang、Wan（2021），[Exploration of JPMorgan Chooser Option Pricing](https://doi.org/10.54691/bcpbm.v15i.224)，第 96 页，表 2、3，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。我重新计算了方向与到期支付。解析方法参见[简单选择权平价推导 §4.1](https://warwick.ac.uk/fac/soc/wbs/subjects/finance/research/wpaperseries/1997/97-77.pdf#page=18)，利率换算参见[美国财政部 CMT 说明](https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics/interest-rates-frequently-asked-questions)。
+
+<a id="week4"></a>
+## 第四周 · 验证误差与 Heston 随机波动率
+
+[周报 PDF](reports/week_04.pdf) · [实验记录](reports/week_04.md) · [结果与图表](deliverables/week_04/) · [Notebook](notebooks/04_validation.ipynb) · [配置](config/week_04.json)
+
+在 WSL 仓库根目录运行。公开版本按提交的固定参数重算 95 个普通期权价格、75 组选择权结果，按逐日表和期限表交叉核对误差，重新生成五张图。公开复跑无需登录或实时行情。
+
+```bash
+bash scripts/setup_wsl.sh
+source .venv/bin/activate
+export PATH="$HOME/.local/bin:$PATH"
+uv pip install --python .venv/bin/python -r requirements-week4.txt
+python -m unittest discover -s tests -v
+python -m scripts.run_week4 --mode replay
+python -m scripts.check_week4 --folder deliverables/week_04
+python -m scripts.plot_week4
+python -m scripts.benchmark_week4 --rounds 6 --repeats 12 --paths 4096 --steps 48
+jupyter execute notebooks/04_validation.ipynb --timeout=180
+```
+
+**从报价重新校准。** 个人交付包已包含本次使用的三份 CSV，解压后在包内仓库根目录执行下列命令即可。不向公共仓库推送原始链和逐笔报价表。历史输入是 DoltHub 的 JPM_history.csv 和 2024-12-31 原始核对表，长期输入为 2026-12-09 的 Yahoo 快照。具体文件名和校验值见 [inputs.sha256](deliverables/week_04/inputs.sha256)。所有新结果写入 data/week_04/，带报价的逐笔表在其 private/ 子目录。
+
+```bash
+sha256sum -c deliverables/week_04/inputs.sha256
+python -m scripts.run_week4 --mode full
+python -m scripts.check_week4
+python -m scripts.plot_week4 --src data/week_04
+```
+
+- 单独运行历史或单日实验可用 `--mode history` 或 `--mode snapshot`。可在新目录运行 `python -m scripts.fetch_week4 --workers 3 --out data/new` 重查 100 天，再运行 `python scripts/fetch_jpm_chain.py --as-of 2024-12-31 --out data/new` 和 `python -m scripts.run_week4 --mode history --inputs data/new --out data/new_run`。历史库会修订，重查版可能与交付版不同。
+- `python scripts/fetch_jpm_chain.py --out data/new` 仅获取当天快照。新的估值日需同步更新日期、快照文件名与校验值、标的价格、利率、股息及留出期限。请保留原配置与原始样本以便复核。
+- `scripts/chooser.py` 沿用第三周的含息 BSM。新模块 `scripts/heston_week4.py` 负责校准、特征函数积分、有限差分和 QE-M 模拟。选择权两条腿都是欧式。美式和假设现金分红只用于普通期权敏感性分析。普通期权误差以买卖中间价为参照，不代表 OTC 选择权的实际交易误差。
