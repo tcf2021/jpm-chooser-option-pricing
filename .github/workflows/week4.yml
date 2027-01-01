@@ -6,6 +6,9 @@ on:
       - ".github/workflows/week4.yml"
       - "scripts/*week4.py"
       - "scripts/chooser.py"
+      - "scripts/fetch_panel.py"
+      - "scripts/panel_summary.py"
+      - "tests/test_panel_week4.py"
       - "tests/test_week4.py"
       - "deliverables/week_04/**"
       - "notebooks/04_validation.ipynb"
@@ -31,6 +34,10 @@ jobs:
             requirements-week4.txt
       - run: python -m pip install -r requirements-week4.txt
       - run: python -m unittest discover -s tests -v
+      - name: Reprice the weekly panels and record all test case outcomes
+        run: |
+          python -m scripts.panel_summary
+          python -m scripts.testlog_week4
       - name: Rebuild metrics from date and maturity groups
         run: python -m scripts.check_week4 --folder deliverables/week_04
       - name: Reprice and simulate with frozen parameters in a clean kernel
@@ -42,4 +49,6 @@ jobs:
             notebooks/04_validation.ipynb
             data/week_04/*.csv
             data/week_04/*.png
+            data/panel/annual.png
+            data/panel/cases.json
           if-no-files-found: error
