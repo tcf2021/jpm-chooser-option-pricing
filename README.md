@@ -68,6 +68,12 @@ jupyter execute notebooks/03_pricing.ipynb notebooks/03_validation.ipynb --timeo
 
 [周报 PDF](reports/week_04.pdf) · [实验记录](reports/week_04.md) · [结果与图表](deliverables/week_04/) · [Notebook](notebooks/04_validation.ipynb) · [配置](config/week_04.json)
 
+**1 月 1 日扩样复核**　[周三数据和复核命令](deliverables/week_04/panel/) · [60 项测试清单](reports/week_04_tests.pdf) · [逐项实测记录](deliverables/week_04/panel/cases.json)
+
+我用 2020–2024 年的周三报价重新校准两个模型。194 日同日留出 4,339 条报价，242 日隔周重估 5,124 条，两组按日期和合约去重后共 5,227 条。相对 BSM，Heston 的平均绝对误差分别低 32.90% 和 11.54%。原有长期快照另外做六轮到期日留出，共 95 份，仍来自一个交易日。扩样结果在周报第 13–16 页，第 17 页起是逐项测试清单。
+
+以下是原先的单日实验和 BSM 历史基准。新增实验在同一环境执行 `python -m scripts.panel_summary` 和 `python -m scripts.testlog_week4`，完整校准需要个人包中的新历史链。
+
 在 WSL 仓库根目录运行。公开版本按提交的固定参数重算 95 个普通期权价格、75 组选择权结果，按逐日表和期限表交叉核对误差，重新生成五张图。公开复跑无需登录或实时行情。
 
 ```bash
